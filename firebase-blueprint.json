@@ -1,0 +1,495 @@
+{
+  "entities": {
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Authorized business administrator or kitchen staff record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["owner", "staff", "admin"] },
+        "addedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "addedBy", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["customer", "admin", "staff"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Storefront product category.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 400 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "sortOrder": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "description", "imageUrl", "sortOrder", "isActive", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Auntie's Secret homemade gourmet product.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 2500 },
+        "categoryId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryName": { "type": "string", "maxLength": 80 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "priceTtd": { "type": "number" },
+        "sizes": { "type": "array" },
+        "stockQuantity": { "type": "number" },
+        "trackStock": { "type": "boolean" },
+        "lowStockThreshold": { "type": "number" },
+        "ingredients": { "type": "string", "maxLength": 1500 },
+        "allergens": { "type": "string", "maxLength": 600 },
+        "storageInstructions": { "type": "string", "maxLength": 800 },
+        "isPerishable": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "isAvailable": { "type": "boolean" },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "slug",
+        "description",
+        "categoryId",
+        "categoryName",
+        "imageUrl",
+        "priceTtd",
+        "sizes",
+        "stockQuantity",
+        "trackStock",
+        "lowStockThreshold",
+        "ingredients",
+        "allergens",
+        "storageInstructions",
+        "isFeatured",
+        "isAvailable",
+        "isPublished",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order submitted for confirmation and fulfillment.",
+      "type": "object",
+      "properties": {
+        "orderRef": { "type": "string", "minLength": 4, "maxLength": 40, "pattern": "^[a-zA-Z0-9\\-]+$" },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "customerPhone": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "deliveryMethod": { "type": "string", "enum": ["delivery", "pickup"] },
+        "deliveryArea": { "type": "string", "maxLength": 120 },
+        "deliveryAddress": { "type": "string", "maxLength": 500 },
+        "preferredDate": { "type": "string", "maxLength": 30 },
+        "preferredTime": { "type": "string", "maxLength": 40 },
+        "specialInstructions": { "type": "string", "maxLength": 800 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "promotionCode": { "type": "string", "maxLength": 60 },
+        "deliveryFee": { "type": "number" },
+        "total": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": [
+            "New",
+            "Pending Confirmation",
+            "Confirmed",
+            "Preparing",
+            "Ready for Pickup",
+            "Out for Delivery",
+            "Completed",
+            "Cancelled"
+          ]
+        },
+        "paymentStatus": { "type": "string", "enum": ["Unpaid", "Pending Verification", "Paid", "Refunded"] },
+        "paymentMethod": { "type": "string", "maxLength": 80 },
+        "paymentReference": { "type": "string", "maxLength": 80 },
+        "receiptUrl": { "type": "string", "maxLength": 1000 },
+        "paymentVerifiedBy": { "type": "string", "maxLength": 128 },
+        "paymentVerifiedAt": { "type": "string", "format": "date-time" },
+        "source": { "type": "string", "enum": ["storefront", "manual_admin"] },
+        "internalNotes": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderRef",
+        "customerName",
+        "customerPhone",
+        "deliveryMethod",
+        "deliveryAddress",
+        "preferredDate",
+        "preferredTime",
+        "specialInstructions",
+        "items",
+        "subtotal",
+        "discountAmount",
+        "promotionCode",
+        "deliveryFee",
+        "total",
+        "status",
+        "paymentStatus",
+        "paymentMethod",
+        "internalNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProductionBatch": {
+      "title": "ProductionBatch",
+      "description": "Kitchen batch production and perishable expiration tracking record.",
+      "type": "object",
+      "properties": {
+        "batchCode": { "type": "string", "minLength": 4, "maxLength": 60, "pattern": "^[a-zA-Z0-9\\-]+$" },
+        "productId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "sizeLabel": { "type": "string", "maxLength": 80 },
+        "quantityProduced": { "type": "number" },
+        "quantityRemaining": { "type": "number" },
+        "manufacturedAt": { "type": "string", "maxLength": 30 },
+        "expiresAt": { "type": "string", "maxLength": 30 },
+        "status": { "type": "string", "enum": ["active", "depleted", "expired", "recalled"] },
+        "notes": { "type": "string", "maxLength": 600 },
+        "performedByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "batchCode",
+        "productId",
+        "productName",
+        "sizeLabel",
+        "quantityProduced",
+        "quantityRemaining",
+        "manufacturedAt",
+        "expiresAt",
+        "status",
+        "notes",
+        "performedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Order payment verification and bank-transfer receipt record.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderRef": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "method": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "referenceCode": { "type": "string", "maxLength": 80 },
+        "receiptUrl": { "type": "string", "maxLength": 1000 },
+        "amountTtd": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending_verification", "verified", "rejected", "paid", "refunded"] },
+        "verifiedByUid": { "type": "string", "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderId",
+        "orderRef",
+        "method",
+        "referenceCode",
+        "receiptUrl",
+        "amountTtd",
+        "status",
+        "verifiedByUid",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "CRM customer record managed by business owner.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 200 },
+        "address": { "type": "string", "maxLength": 500 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "totalOrders": { "type": "number" },
+        "totalSpentTtd": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "email", "address", "notes", "totalOrders", "totalSpentTtd", "createdAt", "updatedAt"]
+    },
+    "Recipe": {
+      "title": "Recipe",
+      "description": "Caribbean recipe linked to Auntie's Secret products.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 180, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 2000 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "prepTimeMinutes": { "type": "number" },
+        "cookTimeMinutes": { "type": "number" },
+        "servings": { "type": "string", "maxLength": 40 },
+        "ingredients": { "type": "array" },
+        "instructions": { "type": "array" },
+        "relatedProductIds": { "type": "array" },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "slug",
+        "description",
+        "imageUrl",
+        "prepTimeMinutes",
+        "cookTimeMinutes",
+        "servings",
+        "ingredients",
+        "instructions",
+        "relatedProductIds",
+        "isPublished",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Promotion": {
+      "title": "Promotion",
+      "description": "Time-bound discount campaign and promotional banner.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 600 },
+        "code": { "type": "string", "maxLength": 40 },
+        "discountType": { "type": "string", "enum": ["percentage", "fixed"] },
+        "discountValue": { "type": "number" },
+        "startDate": { "type": "string", "maxLength": 40 },
+        "endDate": { "type": "string", "maxLength": 40 },
+        "featuredProductIds": { "type": "array" },
+        "showBanner": { "type": "boolean" },
+        "bannerText": { "type": "string", "maxLength": 240 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "description",
+        "code",
+        "discountType",
+        "discountValue",
+        "startDate",
+        "endDate",
+        "featuredProductIds",
+        "showBanner",
+        "bannerText",
+        "isActive",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Customer review published on storefront.",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "customerLocation": { "type": "string", "maxLength": 100 },
+        "quote": { "type": "string", "minLength": 5, "maxLength": 800 },
+        "rating": { "type": "number" },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "customerLocation", "quote", "rating", "isPublished", "createdAt", "updatedAt"]
+    },
+    "BusinessSettings": {
+      "title": "BusinessSettings",
+      "description": "Editable storefront content, contact details, delivery zones and inventory policies.",
+      "type": "object",
+      "properties": {
+        "heroHeadline": { "type": "string", "maxLength": 160 },
+        "heroSubheadline": { "type": "string", "maxLength": 400 },
+        "promoBannerText": { "type": "string", "maxLength": 240 },
+        "promoBannerEnabled": { "type": "boolean" },
+        "businessStory": { "type": "string", "maxLength": 4000 },
+        "brandMission": { "type": "string", "maxLength": 1500 },
+        "businessHistory": { "type": "string", "maxLength": 3000 },
+        "prepPhilosophy": { "type": "string", "maxLength": 2000 },
+        "aboutImageUrl": { "type": "string", "maxLength": 1000 },
+        "whatsappNumber": { "type": "string", "maxLength": 40 },
+        "locationText": { "type": "string", "maxLength": 400 },
+        "openingHours": { "type": "string", "maxLength": 500 },
+        "pickupHours": { "type": "string", "maxLength": 300 },
+        "contactEmail": { "type": "string", "maxLength": 200 },
+        "facebookUrl": { "type": "string", "maxLength": 400 },
+        "instagramUrl": { "type": "string", "maxLength": 400 },
+        "deliveryInfo": { "type": "string", "maxLength": 1500 },
+        "pickupInfo": { "type": "string", "maxLength": 1500 },
+        "defaultDeliveryFeeTtd": { "type": "number" },
+        "freeDeliveryThresholdTtd": { "type": "number" },
+        "minimumOrderTtd": { "type": "number" },
+        "deliveryZones": { "type": "array" },
+        "bankTransferDetails": { "type": "string", "maxLength": 600 },
+        "acceptedPaymentMethods": { "type": "array" },
+        "inventoryDeductionPolicy": { "type": "string", "enum": ["on_confirm", "manual"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "heroHeadline",
+        "heroSubheadline",
+        "promoBannerText",
+        "promoBannerEnabled",
+        "businessStory",
+        "brandMission",
+        "businessHistory",
+        "prepPhilosophy",
+        "aboutImageUrl",
+        "whatsappNumber",
+        "locationText",
+        "openingHours",
+        "contactEmail",
+        "facebookUrl",
+        "instagramUrl",
+        "deliveryInfo",
+        "pickupInfo",
+        "defaultDeliveryFeeTtd",
+        "freeDeliveryThresholdTtd",
+        "minimumOrderTtd",
+        "acceptedPaymentMethods",
+        "inventoryDeductionPolicy",
+        "updatedAt"
+      ]
+    },
+    "InventoryMovement": {
+      "title": "InventoryMovement",
+      "description": "Immutable audit log of product stock movements.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "maxLength": 140 },
+        "sizeLabel": { "type": "string", "maxLength": 80 },
+        "movementType": { "type": "string", "enum": ["stock_in", "stock_out", "order_confirmed", "adjustment", "batch_production"] },
+        "quantityDelta": { "type": "number" },
+        "previousStock": { "type": "number" },
+        "newStock": { "type": "number" },
+        "reason": { "type": "string", "maxLength": 400 },
+        "orderRef": { "type": "string", "maxLength": 40 },
+        "batchCode": { "type": "string", "maxLength": 60 },
+        "performedByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "productId",
+        "productName",
+        "sizeLabel",
+        "movementType",
+        "quantityDelta",
+        "previousStock",
+        "newStock",
+        "reason",
+        "orderRef",
+        "performedByUid",
+        "createdAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Customer inquiry submitted via the Contact page.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 200 },
+        "subject": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["new", "read", "replied"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "email", "subject", "message", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Authorized admin and kitchen staff accounts."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Product categories."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Homemade products catalog."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders awaiting confirmation and fulfillment."
+    },
+    "/productionBatches/{batchId}": {
+      "schema": { "$ref": "#/entities/ProductionBatch" },
+      "description": "Kitchen production batches and expiration logs."
+    },
+    "/paymentRecords/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Payment verification and receipt uploads."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Owner-managed customer directory."
+    },
+    "/recipes/{recipeId}": {
+      "schema": { "$ref": "#/entities/Recipe" },
+      "description": "Caribbean recipe library."
+    },
+    "/promotions/{promotionId}": {
+      "schema": { "$ref": "#/entities/Promotion" },
+      "description": "Promotional discount campaigns."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Customer testimonials."
+    },
+    "/businessSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/BusinessSettings" },
+      "description": "Global storefront settings, delivery zones, and content."
+    },
+    "/inventoryMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/InventoryMovement" },
+      "description": "Stock movement audit trail."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Customer contact inquiries."
+    }
+  }
+}

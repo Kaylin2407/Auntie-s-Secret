@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#06451E"/>
+  <rect x="28" y="28" width="456" height="456" rx="92" fill="none" stroke="#F5B916" stroke-width="8" stroke-opacity="0.7"/>
+  <path d="M256 106c-18 28-44 58-44 92 0 26 20 46 44 46s44-20 44-46c0-34-26-64-44-92z" fill="#F5B916"/>
+  <path d="M180 282c0-20 16-36 36-36h80c20 0 36 16 36 36v74c0 28-22 50-50 50h-52c-28 0-50-22-50-50v-74z" fill="#FFF5D6"/>
+  <rect x="196" y="228" width="120" height="22" rx="11" fill="#D99A08"/>
+  <text x="256" y="346" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="74" fill="#06451E">AS</text>
+</svg>

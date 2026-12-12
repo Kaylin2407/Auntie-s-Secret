@@ -1,0 +1,8 @@
+{
+  "name": "Auntie's Secret – Traditional Gourmet Foods",
+  "description": "Homemade Goodness. Traditional Flavour. Made with Love. Authentic Trinidad & Tobago homemade seasonings, pepper sauces, juices, and traditional foods.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
