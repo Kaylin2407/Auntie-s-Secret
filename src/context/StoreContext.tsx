@@ -201,7 +201,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, [authReady, refreshStoreData]);
 
   const signInWithGoogle = useCallback(async () => {
-    await signInWithPopup(auth, googleProvider);
+    await signInWithredirect(auth, googleProvider);
   }, []);
 
   const signOutUser = useCallback(async () => {
