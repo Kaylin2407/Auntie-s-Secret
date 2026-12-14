@@ -1,6 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { onAuthStateChanged, signInWithpopup, signOut, type User } from 'firebase/auth';
-import {
+import { onAuthStateChanged, signOut, type User } from 'firebase/auth';
+import { signInWithPopup } from 'firebase/auth';
   collection,
   doc,
   getDoc,
