@@ -11,7 +11,7 @@ export const storage = getStorage(app);
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
-export const BOOTSTRAPPED_ADMIN_EMAIL = 'queenkay110025@gmail.com';
+export const BOOTSTRAPPED_ADMIN_EMAIL = '121kobina@gmail.com';
 
 export async function authFetch(path: string, init: RequestInit = {}): Promise<Response> {
   const headers = new Headers(init.headers);
