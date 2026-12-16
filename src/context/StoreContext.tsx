@@ -1,12 +1,12 @@
-
+import { onAuthStateChanged, signOut, type User } from 'firebase/auth';
+import { signInWithPopup } from 'firebase/auth';
 import React, { createContext, useCallback, useEffect, useState } from 'react';
 import { onAuthStateChanged, signOut, signInWithPopup, type User } from 'firebase/auth';
 import { collection, doc, getDoc, getDocs, limit, query, where } from 'firebase/firestore';
 import { auth, BOOTSTRAPPED_ADMIN_EMAIL, db, googleProvider, handleFirestoreError, OperationType } from '../lib/firebase';
 import { DEFAULT_BUSINESS_SETTINGS, INITIAL_BRANCH_SETTINGS } from '../constants';
 import { computePromotionDiscount, isPromotionValid } from '../utils/promotions';
-import type { BusinessSettings, CartItem, Category, Product, Promotion, Recipe } from '../typ
-
+import type { BusinessSettings, CartItem, Category, Product, Promotion, Recipe } from '../types';
   collection,
   doc,
   getDoc,
