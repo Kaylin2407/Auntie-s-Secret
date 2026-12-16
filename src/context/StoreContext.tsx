@@ -9,7 +9,6 @@ import { signInWithPopup } from 'firebase/auth';
   query,
   where,
 import { onAuthStateChanged, signOut, type User } from 'firebase/auth';
-import { signInWithPopup } from 'firebase/auth'
 import { DEFAULT_BUSINESS_SETTINGS, INITIAL_BRAND_CATEGORIES } from '../lib/defaults';
 import { computePromotionDiscount, isPromotionCurrentlyValid, roundMoney } from '../lib/validation';
 import type {
