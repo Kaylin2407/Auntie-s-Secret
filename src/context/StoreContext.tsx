@@ -8,15 +8,8 @@ import { signInWithPopup } from 'firebase/auth';
   limit,
   query,
   where,
-} from 'firebase/firestore';
-import {
-  auth,
-  BOOTSTRAPPED_ADMIN_EMAIL,
-  db,
-  googleProvider,
-  handleFirestoreError,
-  OperationType,
-} from '../lib/firebase';
+import { onAuthStateChanged, signOut, type User } from 'firebase/auth';
+import { signInWithPopup } from 'firebase/auth'
 import { DEFAULT_BUSINESS_SETTINGS, INITIAL_BRAND_CATEGORIES } from '../lib/defaults';
 import { computePromotionDiscount, isPromotionCurrentlyValid, roundMoney } from '../lib/validation';
 import type {
