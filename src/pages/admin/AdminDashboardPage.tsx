@@ -55,7 +55,7 @@ const SIDEBAR_ITEMS: { id: AdminTab; label: string; icon: React.ComponentType<{ 
 ];
 
 export const AdminDashboardPage: React.FC = () => {
-  const { authReady, user, isAdmin, signInWithGoogle, signOutUser, products } = useStore();
+  const { authReady, user, isAdmin, signingIn, authError, signInWithGoogle, signOutUser, products } = useStore();
   const [activeTab, setActiveTab] = useState<AdminTab>('overview');
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
@@ -136,12 +136,18 @@ export const AdminDashboardPage: React.FC = () => {
               Sign in with your authorized Google administrator account to manage Auntie&apos;s Secret products, kitchen batches, orders, and storefront content.
             </p>
           </div>
+          {authError && (
+            <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700 text-left">
+              {authError}
+            </div>
+          )}
           <button
             type="button"
-            onClick={signInWithGoogle}
-            className="w-full rounded-lg bg-[#06451E] py-3 text-sm font-semibold text-white hover:bg-[#173B20] transition-colors"
+            disabled={signingIn}
+            onClick={() => void signInWithGoogle()}
+            className="w-full rounded-lg bg-[#06451E] py-3 text-sm font-semibold text-white hover:bg-[#173B20] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
           >
-            Sign in with Google
+            {signingIn ? 'Opening Google Sign-In...' : 'Sign in with Google'}
           </button>
           <Link to="/" className="block text-xs font-semibold text-[#06451E] hover:text-[#8A5A00]">
             Return to Storefront

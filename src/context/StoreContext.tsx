@@ -1,10 +1,33 @@
-import React, { createContext, useCallback, useEffect, useState } from 'react'; 
-import { onAuthStateChanged, signOut, signInWithPopup } from 'firebase/auth';
-import { collection, doc, getDoc, getDocs, limit, query, where, } from 'firebase/firestore';
-import { auth, BOOTSTRAPPED_ADMIN_EMAIL, db, googleProvider, handleFirestoreError, OperationType, } from '../lib/firebase'; 
-import { DEFAULT_BUSINESS_SETTINGS, INITIAL_BRANCH_SETTINGS } from '../constants'; 
-import { computePromotionDiscount, isPromotionValid } from '../utils/promotions'; 
-import type { BusinessSettings, CartItem, Category, Product, Promotion, Recipe, } from '../types';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
+import {
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  limit,
+  query,
+  where,
+} from 'firebase/firestore';
+import {
+  auth,
+  BOOTSTRAPPED_ADMIN_EMAIL,
+  db,
+  googleProvider,
+  handleFirestoreError,
+  OperationType,
+} from '../lib/firebase';
+import { DEFAULT_BUSINESS_SETTINGS, INITIAL_BRAND_CATEGORIES } from '../lib/defaults';
+import { computePromotionDiscount, isPromotionCurrentlyValid, roundMoney } from '../lib/validation';
+import type {
+  BusinessSettings,
+  CartItem,
+  Category,
+  Product,
+  Promotion,
+  Recipe,
+  Testimonial,
+} from '../types';
 
 const CART_STORAGE_KEY = 'aunties_secret_cart_v1';
 
@@ -12,6 +35,8 @@ interface StoreContextValue {
   authReady: boolean;
   user: User | null;
   isAdmin: boolean;
+  signingIn: boolean;
+  authError: string | null;
   signInWithGoogle: () => Promise<void>;
   signOutUser: () => Promise<void>;
 
@@ -59,6 +84,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [authReady, setAuthReady] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [signingIn, setSigningIn] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const signInPromiseRef = useRef<Promise<void> | null>(null);
 
   const [loadingData, setLoadingData] = useState(true);
   const [dataError, setDataError] = useState<string | null>(null);
@@ -178,7 +206,37 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, [authReady, refreshStoreData]);
 
   const signInWithGoogle = useCallback(async () => {
-    await signInWithpopup(auth, googleProvider);
+    if (signInPromiseRef.current) {
+      return signInPromiseRef.current;
+    }
+
+    setAuthError(null);
+    setSigningIn(true);
+
+    const request = (async () => {
+      try {
+        await signInWithPopup(auth, googleProvider);
+      } catch (err) {
+        const code =
+          typeof err === 'object' && err !== null && 'code' in err
+            ? String((err as { code?: unknown }).code)
+            : '';
+        if (code === 'auth/cancelled-popup-request' || code === 'auth/popup-closed-by-user') {
+          return;
+        }
+        if (code === 'auth/popup-blocked') {
+          setAuthError('Pop-up was blocked by your browser. Please allow pop-ups and try again.');
+          return;
+        }
+        setAuthError(err instanceof Error ? err.message : 'Unable to sign in with Google.');
+      } finally {
+        signInPromiseRef.current = null;
+        setSigningIn(false);
+      }
+    })();
+
+    signInPromiseRef.current = request;
+    return request;
   }, []);
 
   const signOutUser = useCallback(async () => {
@@ -283,6 +341,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     authReady,
     user,
     isAdmin,
+    signingIn,
+    authError,
     signInWithGoogle,
     signOutUser,
     loadingData,
